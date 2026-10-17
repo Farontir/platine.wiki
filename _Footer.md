@@ -1,0 +1,1 @@
+Patine 0.1 · [Releases](https://github.com/Farontir/platine/releases) · [Signaler un problème](https://github.com/Farontir/platine/issues) · Captures : modèles et environnements CC0 (Poly Haven, Khronos glTF Sample Assets).
