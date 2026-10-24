@@ -11,10 +11,13 @@ Le message qui suit donne la cause. La plus fréquente : aucune carte graphique 
 - Sur un portable à deux cartes graphiques, Patine choisit la plus puissante ; vérifiez que son pilote est installé.
 - Sous Linux, installez le pilote Vulkan (`mesa-vulkan-drivers` pour AMD et Intel).
 
-**La fenêtre reste blanche au démarrage**
+**La fenêtre reste blanche au démarrage, ou la page de chargement n'avance plus**
 
-- **Version 0.1.0** : sur un PC sans pilote Vulkan, Patine passe par DirectX 12 et compile ses shaders avec un compilateur très lent. La fenêtre reste blanche une minute ou plus. **Installez la 0.1.1 ou une version plus récente**, qui embarque un compilateur rapide (`dxcompiler.dll`).
-- Si le problème persiste, essayez une autre API graphique. Dans une invite de commandes, allez dans le dossier d'installation (par défaut `%LOCALAPPDATA%\Programs\Patine`), puis lancez :
+Depuis la version 0.1.2, Patine s'ouvre sur une **page de chargement** : une barre de progression et l'étape en cours (vues, calques, matériaux, environnement, projet). Le chargement dure de une à quelques secondes. Sur un ordinateur lent ou avec le rendu logiciel, il peut prendre une minute ; la page reste animée pendant ce temps.
+
+- **Versions 0.1.0 et 0.1.1** : la fenêtre restait blanche pendant ce chargement. En 0.1.0, sur un PC sans pilote Vulkan, DirectX 12 compilait en plus les shaders avec un compilateur très lent : une minute ou plus. **Installez la dernière version.**
+- **Version 0.1.2** : Patine pouvait se fermer pendant la page de chargement, avec une erreur « Validation Error » (`Surface::configure`), surtout sur les ordinateurs lents. **Installez la 0.1.3 ou une version plus récente.**
+- Si la fenêtre reste blanche, ou si la page n'avance plus pendant plusieurs minutes, essayez une autre API graphique. Dans une invite de commandes, allez dans le dossier d'installation (par défaut `%LOCALAPPDATA%\Programs\Patine`), puis lancez :
   - `patine_app --gpu vulkan`, ou `patine_app --gpu dx12` : force une API ;
   - `patine_app --gpu software` : rendu logiciel de Windows. Il est lent, mais ne dépend pas du pilote. S'il fonctionne, c'est le pilote graphique qui est en cause.
 
@@ -27,7 +30,7 @@ Chaque session écrit son journal dans `%APPDATA%\Patine\logs\patine.log` sous W
 
 On y trouve, avec leur durée :
 - la carte graphique et l'API choisies ;
-- les étapes du démarrage, jusqu'à « first frame presented » ;
+- les étapes du démarrage (« startup: … »), jusqu'à « interface ready » ;
 - les avertissements et les erreurs.
 
 Le journal existe à partir de la version 0.1.1.

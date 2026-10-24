@@ -38,17 +38,21 @@ Gardez le dossier `assets` à côté de l'exécutable : il contient les environn
 ## Linux
 
 ```bash
-tar xzf patine-0.1.1-linux-x64.tar.gz
+tar xzf patine-0.1.3-linux-x64.tar.gz
 ```
 
 ```bash
-./patine-0.1.1-linux-x64/patine_app
+./patine-0.1.3-linux-x64/patine_app
 ```
 
 Il faut un pilote Vulkan : `mesa-vulkan-drivers` pour les cartes AMD et Intel, ou le pilote propriétaire NVIDIA. Patine fonctionne sous X11 et sous Wayland.
 
 ## Vérifier que tout fonctionne
 
-Au lancement, la fenêtre s'ouvre sur un studio gris et la barre d'état (en bas) affiche la carte graphique utilisée, par exemple `GPU : NVIDIA GeForce RTX 3080 Ti (Vulkan)`. Si Patine ne démarre pas, voir [[Dépannage]].
+Au lancement, une page de chargement prépare la carte graphique, les vues et les matériaux. Elle dure de une à quelques secondes.
+
+![La page de chargement](https://raw.githubusercontent.com/wiki/Farontir/platine/images/chargement.jpg)
+
+L'interface s'ouvre ensuite sur un studio gris, et la barre d'état (en bas) affiche la carte graphique utilisée, par exemple `GPU : NVIDIA GeForce RTX 3080 Ti (Vulkan)`. Si Patine ne démarre pas, voir [[Dépannage]].
 
 Ensuite : [[Premiers pas]].
