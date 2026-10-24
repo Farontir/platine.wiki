@@ -35,7 +35,7 @@ Ce wiki explique chaque fonctionnalité de la version **0.1** : ce qu'elle fait,
 
 ## Où en est le projet
 
-La version 0.1.0 est une **préversion**. Le plan de développement compte 18 jalons, et les 11 premiers (M0 à M10) sont faits.
+La version 0.1 est une **préversion**. Le plan de développement compte 18 jalons, et les 11 premiers (M0 à M10) sont faits.
 
 | Disponible | À venir |
 | --- | --- |

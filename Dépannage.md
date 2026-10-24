@@ -11,9 +11,30 @@ Le message qui suit donne la cause. La plus fréquente : aucune carte graphique 
 - Sur un portable à deux cartes graphiques, Patine choisit la plus puissante ; vérifiez que son pilote est installé.
 - Sous Linux, installez le pilote Vulkan (`mesa-vulkan-drivers` pour AMD et Intel).
 
+**La fenêtre reste blanche au démarrage**
+
+- **Version 0.1.0** : sur un PC sans pilote Vulkan, Patine passe par DirectX 12 et compile ses shaders avec un compilateur très lent. La fenêtre reste blanche une minute ou plus. **Installez la 0.1.1 ou une version plus récente**, qui embarque un compilateur rapide (`dxcompiler.dll`).
+- Si le problème persiste, essayez une autre API graphique. Dans une invite de commandes, allez dans le dossier d'installation (par défaut `%LOCALAPPDATA%\Programs\Patine`), puis lancez :
+  - `patine_app --gpu vulkan`, ou `patine_app --gpu dx12` : force une API ;
+  - `patine_app --gpu software` : rendu logiciel de Windows. Il est lent, mais ne dépend pas du pilote. S'il fonctionne, c'est le pilote graphique qui est en cause.
+
+  Pour garder un réglage, copiez le raccourci de Patine, puis ajoutez l'option à la fin de sa *Cible*.
+- Envoyez le journal (voir ci-dessous) dans une [issue](https://github.com/Farontir/platine/issues). Il indique l'étape du démarrage où Patine s'est arrêté.
+
+**Le journal**
+
+Chaque session écrit son journal dans `%APPDATA%\Patine\logs\patine.log` sous Windows, et dans `~/.local/share/patine/logs/patine.log` sous Linux. Le journal de la session précédente reste dans `patine.previous.log` : après un plantage, relancer Patine ne l'efface pas. Pour ouvrir le dossier sous Windows, tapez `%APPDATA%\Patine\logs` dans la barre d'adresse de l'Explorateur.
+
+On y trouve, avec leur durée :
+- la carte graphique et l'API choisies ;
+- les étapes du démarrage, jusqu'à « first frame presented » ;
+- les avertissements et les erreurs.
+
+Le journal existe à partir de la version 0.1.1.
+
 **La barre d'état n'indique pas la carte graphique attendue**
 
-Patine choisit la carte la plus performante. La console (onglet **Console**) donne le nom de la carte retenue, son API et ses capacités.
+Patine choisit la carte la plus performante. La console (onglet **Console**) donne le nom de la carte retenue, son API et ses capacités. L'option `--gpu` (voir [[Ligne de commande]]) change d'API.
 
 ## Import
 
@@ -73,9 +94,10 @@ Patine rejoue les traits de peinture à l'ouverture. Enregistrez avec **Fichier 
 | --- | --- | --- |
 | Enregistrements automatiques | `%APPDATA%\Patine\autosave` | `~/.local/share/patine/autosave` |
 | Presets de brosse | `%APPDATA%\Patine\presets` | `~/.local/share/patine/presets` |
+| Journal | `%APPDATA%\Patine\logs` | `~/.local/share/patine/logs` |
 | Environnements livrés | `assets\environments`, à côté de `patine_app.exe` | `assets/environments`, à côté de `patine_app` |
 
-Les variables d'environnement `PATINE_AUTOSAVE_DIR`, `PATINE_PRESETS_DIR` et `PATINE_ASSETS` changent ces emplacements.
+Les variables d'environnement `PATINE_AUTOSAVE_DIR`, `PATINE_PRESETS_DIR`, `PATINE_LOG_DIR` et `PATINE_ASSETS` changent ces emplacements.
 
 ## Signaler un problème
 
@@ -83,6 +105,6 @@ Ouvrez une [issue](https://github.com/Farontir/platine/issues) avec :
 - la version (**Aide › À propos**) et votre système ;
 - la carte graphique (barre d'état) ;
 - les étapes pour reproduire le problème ;
-- le contenu de la **Console** : mettez le niveau minimal sur *Débogage* avant de reproduire.
+- le fichier `patine.log` (voir **Le journal** plus haut), ou le contenu de la **Console**.
 
 Si possible, joignez le projet `.patine`, ou un mesh qui pose problème.

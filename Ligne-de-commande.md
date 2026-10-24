@@ -16,6 +16,7 @@ Le premier argument ouvre un mesh (nouveau projet) ou un projet `.patine`. Les o
 | --- | --- |
 | `--language fr\|en` | Langue de l'interface |
 | `--window LxH` | Taille de la fenêtre |
+| `--gpu auto\|vulkan\|dx12\|software` | API graphique (`auto` par défaut : Vulkan ou DirectX 12), ou rendu logiciel, lent mais indépendant du pilote. Voir [[Dépannage]] |
 | `--tab PANNEAU` | Met un panneau au premier plan : `viewport-3d`, `view-2d`, `texture-sets`, `layers`, `properties`, `library`, `display`, `history`, `console` |
 | `--hdri CHEMIN\|studio` | Environnement |
 | `--rotation DEG`, `--exposure EV` | Rotation de l'environnement, exposition |

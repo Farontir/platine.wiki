@@ -38,11 +38,11 @@ Gardez le dossier `assets` à côté de l'exécutable : il contient les environn
 ## Linux
 
 ```bash
-tar xzf patine-0.1.0-linux-x64.tar.gz
+tar xzf patine-0.1.1-linux-x64.tar.gz
 ```
 
 ```bash
-./patine-0.1.0-linux-x64/patine_app
+./patine-0.1.1-linux-x64/patine_app
 ```
 
 Il faut un pilote Vulkan : `mesa-vulkan-drivers` pour les cartes AMD et Intel, ou le pilote propriétaire NVIDIA. Patine fonctionne sous X11 et sous Wayland.
